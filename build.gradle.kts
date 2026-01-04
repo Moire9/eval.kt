@@ -12,6 +12,8 @@ val mcVersion: String by project
 val mcpVersion: String by project
 val forgeVersion: String by project
 
+val kotlinVersion: String by project
+
 plugins {
     idea
     java
@@ -61,6 +63,11 @@ loom {
 //    }
 }
 
+
+    val shadowImpl: Configuration by configurations.creating {
+        configurations.implementation.get().extendsFrom(this)
+    }
+
 tasks {
     // If weird stuff is happening, change it to modify `inputs` again
     processResources { filesMatching(listOf("mcmod.info", "mixins.$modid.json")) {
@@ -93,10 +100,6 @@ tasks {
 //    	    if (transformerFile.exists())
 //    			this["FMLAT"] = "${modid}_at.cfg"
         }
-    }
-
-    val shadowImpl: Configuration by configurations.creating {
-        configurations.implementation.get().extendsFrom(this)
     }
 
     val remapJar by named<RemapJarTask>("remapJar") {
@@ -135,13 +138,17 @@ sourceSets.main {
 repositories {
     mavenCentral()
     maven("https://repo.spongepowered.org/maven/")
-    maven("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1")
+    maven("https://oss.sonatype.org/content/repositories/snapshots")
+//    maven("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1")
 }
 
 dependencies {
     minecraft("com.mojang:minecraft:$mcVersion")
     mappings("de.oceanlabs.mcp:mcp_stable:$mcpVersion-$mcVersion")
     forge("net.minecraftforge:forge:$mcVersion-$forgeVersion")
-
-    runtimeOnly("me.djtheredstoner:DevAuth-forge-legacy:1.2.1")
+    shadowImpl("org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlinVersion")
+    shadowImpl("org.jetbrains.kotlin:kotlin-script-util:1.8.22")
+    shadowImpl("org.jetbrains.kotlin:kotlin-compiler-embeddable:$kotlinVersion")
+//    shadowImpl("org.jetbrains.kotlin:kotlin-scripting-compiler-embeddable:$kotlinVersion")
+//    runtimeOnly("me.djtheredstoner:DevAuth-forge-legacy:1.2.1")
 }

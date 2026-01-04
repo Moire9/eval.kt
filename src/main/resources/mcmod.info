@@ -2,10 +2,10 @@
   {
     "modid": "${modid}",
     "name": "${projectName}",
-    "description": "Example mod workspace for Forge 1.8.9",
+    "description": "Evaluate Kotlin code with a command",
     "version": "${modVersion}",
     "mcversion": "${mcVersion}",
-    "url": "https://github.com/Moire9/ForgeWorkspace",
+    "url": "https://github.com/Moire9/eval.kt",
     "updateUrl": "",
     "authorList": [ "Moir\u00e9" ],
     "credits": "",
