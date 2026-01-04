@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "${modid}",
+    "name": "${projectName}",
+    "description": "Example mod workspace for Forge 1.8.9",
+    "version": "${modVersion}",
+    "mcversion": "${mcVersion}",
+    "url": "https://github.com/Moire9/ForgeWorkspace",
+    "updateUrl": "",
+    "authorList": [ "Moir\u00e9" ],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
